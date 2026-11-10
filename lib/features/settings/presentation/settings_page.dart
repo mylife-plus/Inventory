@@ -116,6 +116,27 @@ class SettingsPage extends ConsumerWidget {
                         ),
                       ),
                       title: t('community_app'),
+                      // How many of the user's own posts have news.
+                      trailing: ValueListenableBuilder<int>(
+                        valueListenable: CommunityPackage.unreadCount,
+                        builder: (context, count, _) => count == 0
+                            ? const SizedBox.shrink()
+                            : Padding(
+                                padding: const EdgeInsets.only(left: 8),
+                                child: Text(
+                                  '$count',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color:
+                                        Theme.of(context).brightness ==
+                                            Brightness.dark
+                                        ? const Color(0xFF2C9DFF)
+                                        : const Color(0xFF0066CC),
+                                  ),
+                                ),
+                              ),
+                      ),
                       onTap: () => CommunityPackage.openCommunity(context),
                     ),
                     _SettingsRow(

@@ -1,3 +1,4 @@
+import 'package:community_package/community_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -241,10 +242,35 @@ class ClientHeader extends ConsumerWidget {
                     width: 40,
                     height: 40,
                     child: Center(
-                      child: AppIcon(
-                        AppAssets.settings,
-                        size: 24,
-                        opacity: 0.5,
+                      // Blue dot while the user's own community feedback
+                      // has news (comments or a status change).
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: CommunityPackage.hasUnread,
+                        builder: (context, unread, icon) => Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            icon!,
+                            if (unread)
+                              const Positioned(
+                                top: -5.5,
+                                right: -5.5,
+                                child: SizedBox.square(
+                                  dimension: 11,
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFF0088FF),
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                        child: AppIcon(
+                          AppAssets.settings,
+                          size: 24,
+                          opacity: 0.5,
+                        ),
                       ),
                     ),
                   ),
