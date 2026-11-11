@@ -13,6 +13,10 @@ import 'package:inventory_app/data/reset/app_reset.dart';
 /// Backend of the community feedback screens (Settings → Community App).
 const _communityBackendUrl = 'https://api.mylife.plus';
 
+/// Stripe Payment Link for tips (sandbox while in development; the live
+/// link replaces it at handover).
+const _communityPaymentLinkUrl = 'https://buy.stripe.com/test_14AdRa4XP4ZU72J87W33W00';
+
 /// A screen title from [S] in the app's current language.
 String Function(BuildContext) _title(String key) =>
     (context) => S(Localizations.localeOf(context).languageCode)(key);
@@ -111,6 +115,7 @@ Future<void> main() async {
       backendUrl: _communityBackendUrl,
       appId: 'inventory',
       privacyPolicyUrl: 'https://www.mylife.plus/inventory#h.vth7hdenrad4',
+      paymentLinkUrl: _communityPaymentLinkUrl,
       screens: _communityScreens,
     ),
   );
