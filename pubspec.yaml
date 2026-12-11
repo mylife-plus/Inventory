@@ -43,7 +43,7 @@ dependencies:
   community_package:
     git:
       url: https://github.com/mylife-plus/Community-Package.git
-      ref: m2
+      ref: m2.1
 
 dev_dependencies:
   flutter_test:
